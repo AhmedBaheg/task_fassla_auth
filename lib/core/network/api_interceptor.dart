@@ -10,7 +10,16 @@ class ApiInterceptor extends Interceptor {
     options.headers['Content-Type'] = 'application/json';
 
     if (kDebugMode) {
-      debugPrint('[DIO REQUEST] ${options.method} ${options.uri}');
+      debugPrint('==================== [DIO REQUEST] ====================');
+      debugPrint('URL: ${options.method} ${options.uri}');
+      debugPrint('Headers: ${options.headers}');
+      if (options.data != null) {
+        debugPrint('Body: ${options.data}');
+      }
+      if (options.queryParameters.isNotEmpty) {
+        debugPrint('Query Parameters: ${options.queryParameters}');
+      }
+      debugPrint('======================================================');
     }
 
     super.onRequest(options, handler);
@@ -19,9 +28,12 @@ class ApiInterceptor extends Interceptor {
   @override
   void onResponse(Response<dynamic> response, ResponseInterceptorHandler handler) {
     if (kDebugMode) {
+      debugPrint('==================== [DIO RESPONSE] ====================');
       debugPrint(
-        '[DIO RESPONSE] ${response.statusCode} ${response.requestOptions.uri}',
+        'Status Code: ${response.statusCode} | URL: ${response.requestOptions.uri}',
       );
+      debugPrint('Response Data: ${response.data}');
+      debugPrint('=======================================================');
     }
 
     super.onResponse(response, handler);
@@ -30,9 +42,15 @@ class ApiInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     if (kDebugMode) {
+      debugPrint('==================== [DIO ERROR] ====================');
       debugPrint(
-        '[DIO ERROR] ${err.response?.statusCode} ${err.requestOptions.uri} -> ${err.message}',
+        'Status Code: ${err.response?.statusCode} | URL: ${err.requestOptions.uri}',
       );
+      debugPrint('Error Message: ${err.message}');
+      if (err.response?.data != null) {
+        debugPrint('Error Data: ${err.response?.data}');
+      }
+      debugPrint('====================================================');
     }
 
     super.onError(err, handler);

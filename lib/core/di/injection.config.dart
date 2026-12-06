@@ -47,8 +47,8 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i320.UserRepo>(
       () => _i363.UserRepoImpl(
-        userMapper: gh<_i27.UserMapper>(),
-        apiAuthRemoteDataSource: gh<_i806.ApiAuthRemoteDataSource>(),
+        gh<_i27.UserMapper>(),
+        gh<_i806.ApiAuthRemoteDataSource>(),
       ),
     );
     gh.factory<_i927.LoginUseCase>(
